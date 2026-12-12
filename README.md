@@ -4,7 +4,7 @@ Current progress of advent of code 2026
 Progress:
 - Day 1: Dusty Shed :star:
 - Day 2: Fulminating Farmland :star: :star:
-- Day 3: Foggy Forest :star:
+- Day 3: Foggy Forest :star: :star:
 - Day 4: Perilous Pier :star: :star:
 - Day 5: Rhythmic Factory :star: :star:
 - Day 6: Obscured Airfield :star:
