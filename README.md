@@ -1,2 +1,16 @@
-# Advent Of Code 2026
+# [Advent Of Code 2026](https://adventofcode.com/2026) :santa:
 Current progress of advent of code 2026
+
+Progress:
+- Day 1: Dusty Shed *
+- Day 2: Fulminating Farmland **
+- Day 3: Foggy Forest *
+- Day 4: Perilous Pier **
+- Day 5: Rhythmic Factory **
+- Day 6: Obscured Airfield *
+- Day 7: Lava Flows *
+- Day 8: Word Pass **
+- Day 9: Peaceful Parlor
+- Day 10: Icy Expanse **
+- Day 11: Sprawling Warehouse *
+- Day 12: Unfathomable Workshop

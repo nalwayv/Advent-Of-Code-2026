@@ -129,15 +129,14 @@ def parse_button(num: str, instruction: str) -> str:
     return "0"
 
 def main() -> None:
+    print("--- Day 5: Rhythmic Factory ---")
+
     input: str = "[*6] [1->9] [9] [3] [0->4] [oct] [bksp] [/3] [*5]"
 
     instructions = parse_instructions(input)
 
-    # NOTE():
-    # 15 was just a guess that worked for input0 that equaled 35332647
-    # and it worked for input1
     part1_range = 3
-    part2_range = 15
+    # part2_range = 15
 
     states: set[str] = {"0"}
     for _ in range(part1_range):

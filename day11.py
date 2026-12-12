@@ -40,6 +40,8 @@ def parse(line: str, acc: int):
 
 
 def main() -> None:
+    print("--- Day 11: Sprawling Warehouse ---")
+
     path: Path = Path("input data\\day11.txt")
     if not path.exists():
         return None

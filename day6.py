@@ -78,6 +78,8 @@ def parse_instruction(instruction: str) -> list[tuple[int, int]]:
 
 
 def main() -> None:
+    print("--- Day 6: Obscured Airfield ---")
+
     path: Path = Path("input data\\day6.txt")
 
     if not path.exists():

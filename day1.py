@@ -67,6 +67,8 @@ def part2(frequency: dict[int, int]) -> int:
 
 
 def main() -> None:
+    print("--- Day 1: Dusty Shed ---")
+
     path: Path = Path("input data\\day1.txt")
     if not path.exists():
         return None

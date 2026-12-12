@@ -29,8 +29,15 @@ def get_word2(seed: str, start: int, length: int) -> str:
 
 
 def main() -> None:
-    print("part1 answer =", get_word2("cthspkfg", 1402 - 1, 16))
-    print("part2 answer =", get_word2("cthspkfg", 100000000001402 - 1, 16))
+    print("--- Day 8: Word Pass ---")
+
+    seed = "cthspkfg"
+    password_start = 1402
+    password_length = 16
+    add = 100000000000000
+
+    print("part1 answer =", get_word2(seed, password_start - 1, password_length))
+    print("part2 answer =", get_word2(seed, (password_start + add) - 1, password_length))
 
 
 if __name__ == "__main__":

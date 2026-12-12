@@ -59,6 +59,8 @@ def part2(data: str, instructions: str) -> int:
 
 
 def main() -> None:
+    print("--- Day 2: Fulminating Farmland ---")
+
     file_path: str = "input data\\day2.txt"
 
     path: Path = Path(file_path)

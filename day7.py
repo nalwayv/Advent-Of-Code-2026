@@ -70,6 +70,8 @@ def solve(
 
 
 def main() -> None:
+    print("--- Day 7: Lava Flows ---")
+
     path: Path = Path("input data\\day7.txt")
     if not path.exists():
         return None

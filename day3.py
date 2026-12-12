@@ -29,6 +29,8 @@ def count_squares(grid: list[str]) -> int:
 
 
 def main() -> None:
+    print("--- Day 3: Foggy Forest ---")
+
     path: Path = Path("input data\\day3.txt")
     if not path.exists():
         return None

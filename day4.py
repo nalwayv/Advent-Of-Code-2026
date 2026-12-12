@@ -31,6 +31,8 @@ def min_length(s: str) -> int:
 
 
 def main() -> None:
+    print("--- Day 4: Perilous Pier ---")
+
     path: Path = Path("input data\\day4.txt")
     if not path.exists():
         return None

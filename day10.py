@@ -1,4 +1,3 @@
-# from collections import deque
 import heapq
 from sys import maxsize
 
@@ -105,6 +104,7 @@ def solve2(grid: list[str]):
 
 
 def main() -> None:
+    print("--- Day 10: Icy Expanse ---")
 
     grid: list[str] = [
         "###################",
