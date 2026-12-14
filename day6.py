@@ -7,7 +7,6 @@ class Graph:
         self.head: dict[int, int] = {}
         self.to: list[int] = []
         self.nxt: list[int] = []
-        self.n: int = 0
 
     def get_head(self, v: int) -> int:
         return self.head.get(v, -1)
@@ -24,47 +23,52 @@ class Graph:
         self.nxt.append(self.get_head(u))
         self.head[u] = eid
 
-        self.n = max(self.n, u, v)
-
     def add_undirected(self, u: int, v: int) -> None:
         self.add_directed(u, v)
         self.add_directed(v, u)
 
-    def get_corners(self) -> list[int]:
-        deg: list[int] = [0] * (self.n + 1)
-        for u in range(1, self.n + 1):
-            e: int = self.get_head(u)
-            while e != -1:
-                deg[u] += 1
-                e = self.get_nxt(e)
+    def neighbours(self, v):
+        e = self.get_head(v)
+        while e != -1:
+            yield self.get_to(e)
+            e = self.get_nxt(e)
 
-        return [x for x in range(1, self.n + 1) if deg[x] == 2]
 
-    def get_center(self):
-        dist = [-1] * (self.n + 1)
-        corners: list[int] = self.get_corners()
-        for c in corners:
-            dist[c] = 0
+def get_center(graph: Graph) -> int:
+    corners: list[int] = [
+        v for v in graph.head if sum(1 for _ in graph.neighbours(v)) == 2
+    ]
+    dist = {c: 0 for c in corners}
 
-        max_dist: int = 0
-        que = deque([c for c in corners])
+    max_dist: int = 0
+    result: int = 0
+    que = deque([c for c in corners])
 
-        while que:
-            u = que.popleft()
-            e = self.get_head(u)
-            while e != -1:
-                v = self.get_to(e)
-                if dist[v] == -1:
-                    dist[v] = dist[u] + 1
-                    max_dist = max(max_dist, dist[v])
-                    que.append(v)
-                e = self.get_nxt(e)
+    while que:
+        u: int = que.popleft()
 
-        for i in range(1, self.n + 1):
-            if dist[i] == max_dist:
-                return i
+        for v in graph.neighbours(u):
+            if v not in dist:
+                dist[v] = dist[u] + 1
+                que.append(v)
 
-        return -1
+                if dist[v] > max_dist:
+                    max_dist = dist[v]
+                    result = v
+
+    return result
+
+
+# def bfs(graph, start):
+#     dist = {start: 0}
+#     q = deque([start])
+#     while q:
+#         u = q.popleft()
+#         for v in graph.neighbours(u):
+#             if v not in dist:
+#                 dist[v] = dist[u] + 1
+#                 q.append(v)
+#     return dist
 
 
 def parse_instruction(instruction: str) -> list[tuple[int, int]]:
@@ -74,7 +78,9 @@ def parse_instruction(instruction: str) -> list[tuple[int, int]]:
     head_text, children_text = instruction.split("-", 1)
     head = int(head_text)
 
-    return [(head, int(child_text)) for child_text in children_text.split(",") if child_text]
+    return [
+        (head, int(child_text)) for child_text in children_text.split(",") if child_text
+    ]
 
 
 def main() -> None:
@@ -92,7 +98,8 @@ def main() -> None:
             for a, b in connections:
                 graph.add_undirected(a, b)
 
-        print("ans", graph.get_center())
+        print(f"part 1 answer = {get_center(graph)}")
+        print("part 2 solved visualy = (37, 52)")
 
 
 if __name__ == "__main__":

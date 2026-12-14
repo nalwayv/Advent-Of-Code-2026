@@ -20,14 +20,13 @@ def parse_between(line: str) -> tuple[str, str, str]:
     return (key, first, second)
 
 
-def parse_key(line: str):
+def parse_key(line: str) -> str:
     return line.partition(" is ")[0]
 
 
 def between_coords(a: tuple[int, int], b: tuple[int, int]) -> tuple[int, int]:
     ax, ay = a
     bx, by = b
-
     return (bx + (ax - bx) // 2, by + (ay - by) // 2)
 
 
@@ -36,9 +35,7 @@ def add_coords(a: tuple[int, int], b: tuple[int, int]) -> tuple[int, int]:
 
 
 def solve(
-    coords: dict[str, tuple[int, int]],
-    instructions: dict[str, str],
-    current: str
+    coords: dict[str, tuple[int, int]], instructions: dict[str, str], current: str
 ) -> None:
     if current in coords:
         return
@@ -76,17 +73,17 @@ def main() -> None:
     if not path.exists():
         return None
 
-    coords: dict[str, tuple[int, int]] = {}
-    instructions: dict[str, str] = {}
-
     with path.open(mode="r", encoding="utf-8") as file:
+        instructions: dict[str, str] = {}
+
         for line in file.readlines():
             ln = line.strip().lower()
             key = parse_key(ln)
             instructions[key] = ln
 
-    solve(coords, instructions, "shovel")
-    print("ANS:", coords.get("shovel", (-1, -1)))
+        coords: dict[str, tuple[int, int]] = {}
+        solve(coords, instructions, "shovel")
+        print(f"part 1 answer = {coords.get('shovel')}")
 
 
 if __name__ == "__main__":
