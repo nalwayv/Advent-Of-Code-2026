@@ -34,7 +34,7 @@ def add_coords(a: tuple[int, int], b: tuple[int, int]) -> tuple[int, int]:
     return (a[0] + b[0], a[1] + b[1])
 
 
-def solve(
+def solve_part1(
     coords: dict[str, tuple[int, int]], instructions: dict[str, str], current: str
 ) -> None:
     if current in coords:
@@ -52,8 +52,8 @@ def solve(
     if "is between" in line:
         key, first, second = parse_between(line)
 
-        solve(coords, instructions, first)
-        solve(coords, instructions, second)
+        solve_part1(coords, instructions, first)
+        solve_part1(coords, instructions, second)
 
         coords[key] = between_coords(coords[first], coords[second])
         return
@@ -61,7 +61,7 @@ def solve(
     if "from" in line:
         key, x, y, origin = parse_from(line)
 
-        solve(coords, instructions, origin)
+        solve_part1(coords, instructions, origin)
 
         coords[key] = add_coords(coords[origin], (x, y))
 
@@ -82,7 +82,7 @@ def main() -> None:
             instructions[key] = ln
 
         coords: dict[str, tuple[int, int]] = {}
-        solve(coords, instructions, "shovel")
+        solve_part1(coords, instructions, "shovel")
         print(f"part 1 answer = {coords.get('shovel')}")
 
 
